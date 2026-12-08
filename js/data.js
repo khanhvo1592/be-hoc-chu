@@ -147,7 +147,6 @@ const PROMPT_TEXT = {
   chon_bai: 'Bé chọn một bài nhé.',
   the_chu: 'Bé chạm vào chữ để nghe nhé.',
   tap_viet: 'Bé viết theo nét mờ, đi theo mũi tên nhé.',
-  net_dung: 'Đúng chiều rồi!',
   theo_mui_ten: 'Bé viết theo chiều mũi tên nhé.',
   hoc_dau: 'Bé chạm vào từng dấu để nghe nhé.',
   keo_dau: 'Bé kéo dấu lên chữ nhé.',

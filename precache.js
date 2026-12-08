@@ -1,5 +1,5 @@
 // Tự sinh bởi tools/build.py – đừng sửa tay.
-self.PRECACHE_HASH = "d805c6314e";
+self.PRECACHE_HASH = "3dfe51b1fd";
 self.PRECACHE = [
 "./",
 "index.html",
@@ -187,5 +187,39 @@ self.PRECACHE = [
 "voices/06_cau_khen_nhac/07_nhac_nghe_lai.mp3",
 "voices/06_cau_khen_nhac/08_nhac_chon_chu.mp3",
 "voices/06_cau_khen_nhac/09_nhac_cham_lai.mp3",
-"voices/06_cau_khen_nhac/10_nhac_co_len.mp3"
+"voices/06_cau_khen_nhac/10_nhac_co_len.mp3",
+"voices/07_bo_sung/tu_bong.mp3",
+"voices/07_bo_sung/tu_cai.mp3",
+"voices/07_bo_sung/tu_con.mp3",
+"voices/07_bo_sung/tu_ly.mp3",
+"voices/07_bo_sung/tu_meo.mp3",
+"voices/07_bo_sung/tu_qua.mp3",
+"voices/07_bo_sung/tu_to.mp3",
+"voices/07_huong_dan/am_ch.mp3",
+"voices/07_huong_dan/bat_bong.mp3",
+"voices/07_huong_dan/bo_suu_tap.mp3",
+"voices/07_huong_dan/chao.mp3",
+"voices/07_huong_dan/chon_bai.mp3",
+"voices/07_huong_dan/chon_chang.mp3",
+"voices/07_huong_dan/chon_dau.mp3",
+"voices/07_huong_dan/chon_van.mp3",
+"voices/07_huong_dan/chu_dau.mp3",
+"voices/07_huong_dan/dien_chu.mp3",
+"voices/07_huong_dan/doc_tu.mp3",
+"voices/07_huong_dan/ghep_van.mp3",
+"voices/07_huong_dan/het_gio.mp3",
+"voices/07_huong_dan/hoc_dau.mp3",
+"voices/07_huong_dan/keo_dau.mp3",
+"voices/07_huong_dan/khoa.mp3",
+"voices/07_huong_dan/kiem_tra.mp3",
+"voices/07_huong_dan/mo_khoa.mp3",
+"voices/07_huong_dan/nghi_mat.mp3",
+"voices/07_huong_dan/noi_hinh.mp3",
+"voices/07_huong_dan/on_tap.mp3",
+"voices/07_huong_dan/on_them.mp3",
+"voices/07_huong_dan/tang_qua.mp3",
+"voices/07_huong_dan/tap_viet.mp3",
+"voices/07_huong_dan/the_chu.mp3",
+"voices/07_huong_dan/theo_mui_ten.mp3",
+"voices/07_huong_dan/tro_choi.mp3"
 ];
