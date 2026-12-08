@@ -190,9 +190,10 @@ Screens.quiz = ({ id, test, stage }) => {
 };
 
 /* ----- Nối chữ với hình ----- */
-Screens.match = () => {
+Screens.match = ({ mode = 'pic' } = {}) => {
   const p = Store.profile();
-  let n = Math.min(5, Math.max(2, p.diff.match || 3)), round = 0, mistakes = 0, sel = null, done = 0;
+  const isCase = mode === 'case', dkey = isCase ? 'case' : 'match';
+  let n = Math.min(5, Math.max(2, p.diff[dkey] || 3)), round = 0, mistakes = 0, sel = null, done = 0;
   const ROUNDS = 3;
   const left = h('div', { class: 'match-col' }), right = h('div', { class: 'match-col' });
   const roundDots = h('span', { class: 'dots' }, Array.from({ length: ROUNDS }, () => h('i')));
@@ -200,18 +201,25 @@ Screens.match = () => {
   function build() {
     [...roundDots.children].forEach((d, i) => d.className = i < round ? 'past' : i === round ? 'on' : '');
     const pool = letterPool();
-    const byFirst = {};
-    shuffle(FIRST_WORDS).forEach(w => { if (!byFirst[w.first]) byFirst[w.first] = w; });
-    let firsts = shuffle(Object.keys(byFirst).filter(f => pool.includes(f)));
-    if (firsts.length < n) firsts = firsts.concat(shuffle(Object.keys(byFirst).filter(f => !firsts.includes(f))));
-    const words = firsts.slice(0, n).map(f => byFirst[f]);
+    let words;
+    if (isCase) {
+      let chs = shuffle(pool);
+      if (chs.length < n) chs = chs.concat(shuffle(LETTERS.map(l => l.ch).filter(c => !chs.includes(c))));
+      words = chs.slice(0, n).map(ch => ({ first: ch, left: L[ch].up, right: ch, audio: L[ch].am }));
+    } else {
+      const byFirst = {};
+      shuffle(FIRST_WORDS).forEach(w => { if (!byFirst[w.first]) byFirst[w.first] = w; });
+      let firsts = shuffle(Object.keys(byFirst).filter(f => pool.includes(f)));
+      if (firsts.length < n) firsts = firsts.concat(shuffle(Object.keys(byFirst).filter(f => !firsts.includes(f))));
+      words = firsts.slice(0, n).map(f => ({ ...byFirst[f], left: f, right: byFirst[f].emoji }));
+    }
     left.innerHTML = ''; right.innerHTML = ''; sel = null; done = 0; mistakes = 0;
-    shuffle(words).forEach(w => left.append(h('button', { class: 'match-item letter', 'data-k': w.first, onclick: e => tap(e.currentTarget, 'L', w) }, w.first)));
-    shuffle(words).forEach(w => right.append(h('button', { class: 'match-item pic', 'data-k': w.first, onclick: e => tap(e.currentTarget, 'P', w) }, w.emoji)));
+    shuffle(words).forEach(w => left.append(h('button', { class: 'match-item letter', 'aria-label': 'Chữ ' + w.left, onclick: e => tap(e.currentTarget, 'L', w) }, w.left)));
+    shuffle(words).forEach(w => right.append(h('button', { class: 'match-item ' + (isCase ? 'letter' : 'pic'), 'aria-label': isCase ? 'Chữ ' + w.right : 'Hình', onclick: e => tap(e.currentTarget, 'P', w) }, w.right)));
   }
   function tap(btn, side, w) {
     if (btn.classList.contains('paired')) return;
-    AudioEngine.play(side === 'L' ? L[w.first].am : w.audio);
+    AudioEngine.play(side === 'L' || isCase ? L[w.first].am : w.audio);
     if (!sel || sel.side === side) {
       if (sel) sel.btn.classList.remove('sel');
       sel = { btn, side, w }; btn.classList.add('sel'); return;
@@ -228,12 +236,12 @@ Screens.match = () => {
           await wait(400);
           if (App.screen.name !== 'match') return;
           if (mistakes === 0 && n < 5) n++; else if (mistakes >= 2 && n > 2) n--;
-          p.diff.match = n; Store.saveSoon();
+          p.diff[dkey] = n; Store.saveSoon();
           round++;
           if (round >= ROUNDS) return finishActivity({ stars: 3 });
           build();
         });
-      } else AudioEngine.play(side === 'L' ? L[w.first].am : w.audio);
+      } else AudioEngine.play(side === 'L' || isCase ? L[w.first].am : w.audio);
     } else {
       mistakes++;
       Store.record('L', (a.side === 'L' ? a.w : w).first, false);
@@ -241,8 +249,9 @@ Screens.match = () => {
       AudioEngine.sfx('soft'); AudioEngine.play(NHAC.thu_lai);
     }
   }
-  AudioEngine.setReplay(PROMPTS.noi_hinh);
-  setTimeout(() => { build(); say('noi_hinh'); }, 120);
+  const intro = isCase ? 'hoa_thuong' : 'noi_hinh';
+  AudioEngine.setReplay(PROMPTS[intro]);
+  setTimeout(() => { build(); say(intro); }, 120);
   return h('main', { class: 'screen match' }, topBar({ title: roundDots }), h('div', { class: 'match-board' }, left, right));
 };
 

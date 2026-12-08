@@ -1,5 +1,5 @@
 // Tự sinh bởi tools/build.py – đừng sửa tay.
-self.PRECACHE_HASH = "3dfe51b1fd";
+self.PRECACHE_HASH = "3e9d2a2be7";
 self.PRECACHE = [
 "./",
 "index.html",
@@ -13,6 +13,7 @@ self.PRECACHE = [
 "js/audio.js",
 "js/data.js",
 "js/games.js",
+"js/games2.js",
 "js/parent.js",
 "js/screens.js",
 "js/store.js",

@@ -168,6 +168,10 @@ const PROMPT_TEXT = {
   tang_qua: 'Bé được thêm một bạn thú mới!',
   on_them: 'Bé giỏi lắm! Mình ôn thêm rồi thử lại nhé.',
   am_ch: 'chờ',
+  lat_the: 'Bé lật hai thẻ cùng một chữ nhé.',
+  hoa_thuong: 'Bé nối chữ hoa với chữ thường giống nhau nhé.',
+  chu_khac: 'Bé tìm chữ khác các bạn nhé.',
+  xep_chu: 'Bé chạm vào chữ để xếp thành từ nhé.',
 };
 const PROMPTS = Object.fromEntries(Object.entries(PROMPT_TEXT).map(([k, t]) => [k, { file: V + '07_huong_dan/' + k + '.mp3', text: t, missingSlot: true }]));
 
@@ -192,7 +196,21 @@ const GAMES = [
   { id: 'first', title: 'Tìm chữ đầu của từ', icon: '🔍' },
   { id: 'fill', title: 'Điền chữ còn thiếu', icon: '🧩' },
   { id: 'bubble', title: 'Bắt bóng chữ', icon: '🎈' },
+  { id: 'memory', title: 'Lật thẻ tìm đôi', icon: '🃏' },
+  { id: 'case', title: 'Nối chữ hoa – chữ thường', icon: '🔠' },
+  { id: 'odd', title: 'Tìm chữ khác', icon: '👀' },
+  { id: 'spell', title: 'Xếp chữ thành từ', icon: '🔤' },
 ];
+
+// Cặp chữ dễ nhầm về mặt chữ – dùng cho trò "Tìm chữ khác"
+const VISUAL_PAIRS = [['b', 'd'], ['p', 'q'], ['d', 'đ'], ['a', 'ă'], ['ă', 'â'], ['a', 'o'], ['o', 'ô'], ['ô', 'ơ'], ['e', 'ê'], ['c', 'e'],
+  ['u', 'ư'], ['n', 'u'], ['n', 'm'], ['h', 'n'], ['h', 'k'], ['i', 'l'], ['v', 'y'], ['g', 'q'], ['b', 'h'], ['t', 'l'], ['x', 'v'], ['r', 'n'], ['s', 'c'], ['i', 'y']];
+
+// Từ không dấu thanh, đã có giọng thu – dùng cho trò "Xếp chữ thành từ"
+const SPELL_WORDS = [
+  ['ba', '👨'], ['ca', '☕'], ['cam', '🍊'], ['em', '👧'], ['ong', '🐝'], ['bi', '🎱'], ['pin', '🔋'],
+  ['sao', '⭐'], ['xe', '🚲'], ['bơ', '🥑'], ['nơ', '🎀'], ['dê', '🐐'], ['hoa', '🌸'], ['cha', '👨‍👧'],
+].map(([word, emoji]) => ({ word, emoji, audio: SYLL[word] })).filter(w => w.audio);
 
 /* ----- Gợi ý chơi cùng (ba mẹ hỏi bé ngoài đời) ----- */
 const PLAY_TOGETHER = {
