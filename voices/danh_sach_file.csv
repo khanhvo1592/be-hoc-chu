@@ -1,0 +1,170 @@
+﻿Thu_muc,Ten_file,Noi_dung,Thoi_luong_giay
+01_am_doc,01_a.mp3,a,0.54
+01_am_doc,02_aw.mp3,ă (á),0.56
+01_am_doc,03_aa.mp3,â (ớ),0.58
+01_am_doc,04_b.mp3,b (bờ),0.7
+01_am_doc,05_c.mp3,c (cờ),0.64
+01_am_doc,06_d.mp3,d (dờ),0.8
+01_am_doc,07_dd.mp3,đ (đờ),0.72
+01_am_doc,08_e.mp3,e,0.59
+01_am_doc,09_ee.mp3,ê,0.59
+01_am_doc,10_g.mp3,g (gờ),0.76
+01_am_doc,11_h.mp3,h (hờ),0.73
+01_am_doc,12_i.mp3,i,0.56
+01_am_doc,13_k.mp3,k (ca),0.65
+01_am_doc,14_l.mp3,l (lờ),0.76
+01_am_doc,15_m.mp3,m (mờ),0.77
+01_am_doc,16_n.mp3,n (nờ),0.78
+01_am_doc,17_o.mp3,o,0.63
+01_am_doc,18_oo.mp3,ô,0.62
+01_am_doc,19_ow.mp3,ơ,0.62
+01_am_doc,20_p.mp3,p (pờ),0.63
+01_am_doc,21_q.mp3,q (cu),0.54
+01_am_doc,22_r.mp3,r (rờ),0.78
+01_am_doc,23_s.mp3,s (sờ),0.85
+01_am_doc,24_t.mp3,t (tờ),0.77
+01_am_doc,25_u.mp3,u,0.54
+01_am_doc,26_uw.mp3,ư,0.56
+01_am_doc,27_v.mp3,v (vờ),0.76
+01_am_doc,28_x.mp3,x (xờ),0.81
+01_am_doc,29_y.mp3,y (i dài),1.09
+02_ten_chu,01_a.mp3,a,0.54
+02_ten_chu,02_aw.mp3,ă (á),0.8
+02_ten_chu,03_aa.mp3,â (ớ),0.57
+02_ten_chu,04_b.mp3,b (bê),0.59
+02_ten_chu,05_c.mp3,c (xê),0.87
+02_ten_chu,06_d.mp3,d (dê),0.67
+02_ten_chu,07_dd.mp3,đ (đê),0.6
+02_ten_chu,08_e.mp3,e,0.55
+02_ten_chu,09_ee.mp3,ê,0.52
+02_ten_chu,10_g.mp3,g (giê),0.66
+02_ten_chu,11_h.mp3,h (hát),0.4
+02_ten_chu,12_i.mp3,i (i ngắn),0.67
+02_ten_chu,13_k.mp3,k (ca),0.5
+02_ten_chu,14_l.mp3,l (e-lờ),0.77
+02_ten_chu,15_m.mp3,m (em-mờ),0.83
+02_ten_chu,16_n.mp3,n (en-nờ),0.83
+02_ten_chu,17_o.mp3,o,0.51
+02_ten_chu,18_oo.mp3,ô,0.58
+02_ten_chu,19_ow.mp3,ơ,0.51
+02_ten_chu,20_p.mp3,p (pê),0.48
+02_ten_chu,21_q.mp3,q (quy),0.56
+02_ten_chu,22_r.mp3,r (e-rờ),0.83
+02_ten_chu,23_s.mp3,s (ét-xì),0.78
+02_ten_chu,24_t.mp3,t (tê),0.53
+02_ten_chu,25_u.mp3,u,0.47
+02_ten_chu,26_uw.mp3,ư,0.46
+02_ten_chu,27_v.mp3,v (vê),0.62
+02_ten_chu,28_x.mp3,x (ích-xì),0.78
+02_ten_chu,29_y.mp3,y (i dài),1.06
+03_tu_vi_du,01_a_ca.mp3,cá,0.59
+03_tu_vi_du,02_aw_trang.mp3,trăng,0.63
+03_tu_vi_du,03_aa_gau.mp3,gấu,0.77
+03_tu_vi_du,04_b_ba.mp3,bà,0.82
+03_tu_vi_du,05_c_cam.mp3,cam,0.73
+03_tu_vi_du,06_d_de.mp3,dê,0.89
+03_tu_vi_du,07_dd_do.mp3,đỏ,1.04
+03_tu_vi_du,08_e_em.mp3,em,0.64
+03_tu_vi_du,09_ee_ech.mp3,ếch,0.42
+03_tu_vi_du,10_g_ga.mp3,gà,0.88
+03_tu_vi_du,11_h_hoa.mp3,hoa,0.82
+03_tu_vi_du,12_i_bi.mp3,bi,0.74
+03_tu_vi_du,13_k_keo.mp3,kẹo,0.66
+03_tu_vi_du,14_l_la.mp3,lá,0.88
+03_tu_vi_du,15_m_me.mp3,mẹ,0.71
+03_tu_vi_du,16_n_no.mp3,nơ,0.77
+03_tu_vi_du,17_o_ong.mp3,ong,0.58
+03_tu_vi_du,18_oo_o.mp3,ô,0.64
+03_tu_vi_du,19_ow_bo.mp3,bơ,0.76
+03_tu_vi_du,20_p_pin.mp3,pin,0.58
+03_tu_vi_du,21_q_qua.mp3,quà,0.75
+03_tu_vi_du,22_r_rua.mp3,rùa,0.82
+03_tu_vi_du,23_s_sao.mp3,sao,0.95
+03_tu_vi_du,24_t_tao.mp3,táo,0.75
+03_tu_vi_du,25_u_mu.mp3,mũ,0.68
+03_tu_vi_du,26_uw_thu.mp3,thư,0.68
+03_tu_vi_du,27_v_vo.mp3,vở,0.86
+03_tu_vi_du,28_x_xe.mp3,xe,0.96
+03_tu_vi_du,29_y_yem.mp3,yếm,0.85
+04_thanh_dieu,01_thanh_ngang.mp3,thanh ngang,1.16
+04_thanh_dieu,02_thanh_huyen.mp3,thanh huyền,1.37
+04_thanh_dieu,03_thanh_sac.mp3,thanh sắc,0.91
+04_thanh_dieu,04_thanh_hoi.mp3,thanh hỏi,1.26
+04_thanh_dieu,05_thanh_nga.mp3,thanh ngã,1.39
+04_thanh_dieu,06_thanh_nang.mp3,thanh nặng,1.03
+04_thanh_dieu,07_mau_ma.mp3,ma,0.6
+04_thanh_dieu,08_mau_ma_huyen.mp3,mà,0.67
+04_thanh_dieu,09_mau_ma_sac.mp3,má,0.61
+04_thanh_dieu,10_mau_ma_hoi.mp3,mả,0.63
+04_thanh_dieu,11_mau_ma_nga.mp3,mã,0.66
+04_thanh_dieu,12_mau_ma_nang.mp3,mạ,0.75
+05_van_ghep,01_ba.mp3,ba,0.59
+05_van_ghep,02_ba_huyen.mp3,bà,0.65
+05_van_ghep,03_ba_sac.mp3,bá,0.63
+05_van_ghep,04_ba_hoi.mp3,bả,0.62
+05_van_ghep,05_ba_nga.mp3,bã,0.66
+05_van_ghep,06_ba_nang.mp3,bạ,0.53
+05_van_ghep,07_ca.mp3,ca,0.61
+05_van_ghep,08_ca_huyen.mp3,cà,0.62
+05_van_ghep,09_ca_sac.mp3,cá,0.58
+05_van_ghep,10_ca_hoi.mp3,cả,0.59
+05_van_ghep,11_ca_nga.mp3,cã,0.59
+05_van_ghep,12_ca_nang.mp3,cạ,0.53
+05_van_ghep,13_da.mp3,da,0.66
+05_van_ghep,14_da_huyen.mp3,dà,0.66
+05_van_ghep,15_da_sac.mp3,dá,0.61
+05_van_ghep,16_da_hoi.mp3,dả,0.64
+05_van_ghep,17_da_nga.mp3,dã,0.62
+05_van_ghep,18_da_nang.mp3,dạ,0.85
+05_van_ghep,19_dda.mp3,đa,0.61
+05_van_ghep,20_dda_huyen.mp3,đà,0.63
+05_van_ghep,21_dda_sac.mp3,đá,0.62
+05_van_ghep,22_dda_hoi.mp3,đả,0.63
+05_van_ghep,23_dda_nga.mp3,đã,0.67
+05_van_ghep,24_dda_nang.mp3,đạ,0.73
+05_van_ghep,25_ha.mp3,ha,0.67
+05_van_ghep,26_ha_huyen.mp3,hà,0.69
+05_van_ghep,27_ha_sac.mp3,há,0.65
+05_van_ghep,28_ha_hoi.mp3,hả,0.64
+05_van_ghep,29_ha_nga.mp3,hã,0.63
+05_van_ghep,30_ha_nang.mp3,hạ,0.85
+05_van_ghep,31_la.mp3,la,0.7
+05_van_ghep,32_la_huyen.mp3,là,0.77
+05_van_ghep,33_la_sac.mp3,lá,0.71
+05_van_ghep,34_la_hoi.mp3,lả,0.7
+05_van_ghep,35_la_nga.mp3,lã,0.86
+05_van_ghep,36_la_nang.mp3,lạ,0.66
+05_van_ghep,37_na.mp3,na,0.66
+05_van_ghep,38_na_huyen.mp3,nà,0.74
+05_van_ghep,39_na_sac.mp3,ná,0.68
+05_van_ghep,40_na_hoi.mp3,nả,0.72
+05_van_ghep,41_na_nga.mp3,nã,0.73
+05_van_ghep,42_na_nang.mp3,nạ,0.67
+05_van_ghep,43_ta.mp3,ta,0.56
+05_van_ghep,44_ta_huyen.mp3,tà,0.63
+05_van_ghep,45_ta_sac.mp3,tá,0.57
+05_van_ghep,46_ta_hoi.mp3,tả,0.63
+05_van_ghep,47_ta_nga.mp3,tã,0.6
+05_van_ghep,48_ta_nang.mp3,tạ,0.55
+05_van_ghep,49_va.mp3,va,0.78
+05_van_ghep,50_va_huyen.mp3,và,0.75
+05_van_ghep,51_va_sac.mp3,vá,0.72
+05_van_ghep,52_va_hoi.mp3,vả,1.16
+05_van_ghep,53_va_nga.mp3,vã,0.7
+05_van_ghep,54_va_nang.mp3,vạ,0.8
+05_van_ghep,55_cha.mp3,cha,0.64
+05_van_ghep,56_cha_huyen.mp3,chà,0.64
+05_van_ghep,57_cha_sac.mp3,chá,0.66
+05_van_ghep,58_cha_hoi.mp3,chả,0.66
+05_van_ghep,59_cha_nga.mp3,chã,0.6
+05_van_ghep,60_cha_nang.mp3,chạ,0.89
+06_cau_khen_nhac,01_khen_gioi_lam.mp3,Giỏi lắm!,1.15
+06_cau_khen_nhac,02_khen_tuyet_voi.mp3,Tuyệt vời!,1.06
+06_cau_khen_nhac,03_khen_dung_roi.mp3,"Đúng rồi, bé giỏi quá!",2.38
+06_cau_khen_nhac,04_khen_hoan_ho.mp3,"Hoan hô, xuất sắc!",1.75
+06_cau_khen_nhac,05_khen_tot_lam.mp3,Con làm tốt lắm!,1.4
+06_cau_khen_nhac,06_nhac_thu_lai.mp3,Bé thử lại nhé!,1.17
+06_cau_khen_nhac,07_nhac_nghe_lai.mp3,Nghe lại một lần nữa nào.,1.96
+06_cau_khen_nhac,08_nhac_chon_chu.mp3,Con chọn chữ đúng nhé!,1.51
+06_cau_khen_nhac,09_nhac_cham_lai.mp3,Chậm lại một chút nào.,1.6
+06_cau_khen_nhac,10_nhac_co_len.mp3,"Cố lên, gần đúng rồi!",2.25

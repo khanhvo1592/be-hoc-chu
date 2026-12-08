@@ -1,0 +1,17 @@
+{
+  "name": "Bé Học Chữ",
+  "short_name": "Bé Học Chữ",
+  "description": "Bé 5 tuổi học 29 chữ cái, tập viết, dấu thanh, ghép vần với giọng đọc Nam Bộ.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8ec",
+  "theme_color": "#ffb703",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
