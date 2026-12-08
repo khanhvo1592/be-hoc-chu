@@ -1,5 +1,5 @@
 // Tự sinh bởi tools/build.py – đừng sửa tay.
-self.PRECACHE_HASH = "5048218264";
+self.PRECACHE_HASH = "98f2310911";
 self.PRECACHE = [
 "./",
 "index.html",
@@ -206,14 +206,20 @@ self.PRECACHE = [
 "voices/07_huong_dan/chon_dau.mp3",
 "voices/07_huong_dan/chon_van.mp3",
 "voices/07_huong_dan/chu_dau.mp3",
+"voices/07_huong_dan/chu_khac.mp3",
+"voices/07_huong_dan/chu_tron.mp3",
+"voices/07_huong_dan/dem_tieng.mp3",
 "voices/07_huong_dan/dien_chu.mp3",
 "voices/07_huong_dan/doc_tu.mp3",
 "voices/07_huong_dan/ghep_van.mp3",
+"voices/07_huong_dan/gio_dau.mp3",
 "voices/07_huong_dan/het_gio.mp3",
+"voices/07_huong_dan/hoa_thuong.mp3",
 "voices/07_huong_dan/hoc_dau.mp3",
 "voices/07_huong_dan/keo_dau.mp3",
 "voices/07_huong_dan/khoa.mp3",
 "voices/07_huong_dan/kiem_tra.mp3",
+"voices/07_huong_dan/lat_the.mp3",
 "voices/07_huong_dan/mo_khoa.mp3",
 "voices/07_huong_dan/nghi_mat.mp3",
 "voices/07_huong_dan/noi_hinh.mp3",
@@ -221,7 +227,9 @@ self.PRECACHE = [
 "voices/07_huong_dan/on_them.mp3",
 "voices/07_huong_dan/tang_qua.mp3",
 "voices/07_huong_dan/tap_viet.mp3",
+"voices/07_huong_dan/tau_chu.mp3",
 "voices/07_huong_dan/the_chu.mp3",
 "voices/07_huong_dan/theo_mui_ten.mp3",
-"voices/07_huong_dan/tro_choi.mp3"
+"voices/07_huong_dan/tro_choi.mp3",
+"voices/07_huong_dan/xep_chu.mp3"
 ];
