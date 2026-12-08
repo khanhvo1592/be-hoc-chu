@@ -1,5 +1,5 @@
 // Tự sinh bởi tools/build.py – đừng sửa tay.
-self.PRECACHE_HASH = "300375961c";
+self.PRECACHE_HASH = "9ba51e246a";
 self.PRECACHE = [
 "./",
 "index.html",
@@ -199,6 +199,7 @@ self.PRECACHE = [
 "voices/07_bo_sung/tu_qua.mp3",
 "voices/07_bo_sung/tu_to.mp3",
 "voices/07_huong_dan/am_ch.mp3",
+"voices/07_huong_dan/ban_bong.mp3",
 "voices/07_huong_dan/bat_bong.mp3",
 "voices/07_huong_dan/bo_suu_tap.mp3",
 "voices/07_huong_dan/chao.mp3",
