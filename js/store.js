@@ -11,7 +11,7 @@ const Store = (() => {
       id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       name, animal, created: Date.now(),
       unlocked: 1, stars: 0, stickers: [], seen: {}, stats: {}, writing: {}, tests: {}, days: {}, bonus: {}, diff: {},
-      cfg: { dailyMin: 20, eyeMin: 15, focus: '', games: { listen: true, match: true, first: true, fill: true, bubble: true, memory: true, case: true, odd: true, spell: true } },
+      cfg: { dailyMin: 20, eyeMin: 15, focus: '', games: { listen: true, match: true, first: true, fill: true, bubble: true, memory: true, case: true, odd: true, spell: true, train: true, count: true, basket: true, hide: true } },
     };
   }
   function defaults() {

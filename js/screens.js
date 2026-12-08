@@ -77,7 +77,7 @@ function tile({ icon: ic, label, onclick, cls = '' }) {
 function gameOn(id) { return Store.profile().cfg.games[id] !== false; }
 function openGame(id) {
   if (id === 'case') return App.go('match', { mode: 'case' });
-  if (['match', 'bubble', 'memory', 'odd', 'spell'].includes(id)) return App.go(id);
+  if (['match', 'bubble', 'memory', 'odd', 'spell', 'train', 'count', 'basket', 'hide'].includes(id)) return App.go(id);
   startQuiz(id);
 }
 
@@ -91,6 +91,7 @@ Screens.stage = ({ n }) => {
     if (gameOn('listen')) tiles.push(tile({ icon: '🎧', label: 'Nghe chọn chữ', onclick: () => startQuiz('listen') }));
     if (gameOn('case')) tiles.push(tile({ icon: h('span', { class: 'tile-letters' }, 'A – a'), label: 'Nối chữ hoa – chữ thường', onclick: () => openGame('case') }));
     if (gameOn('memory')) tiles.push(tile({ icon: '🃏', label: 'Lật thẻ tìm đôi', onclick: () => openGame('memory') }));
+    if (gameOn('train')) tiles.push(tile({ icon: '🚂', label: 'Đoàn tàu chữ cái', onclick: () => openGame('train') }));
   } else if (n === 2) {
     tiles.push(tile({ icon: h('span', { class: 'tile-letters' }, '| — ( )'), label: 'Nét cơ bản', onclick: () => App.go('write', { items: STROKES.nets.map(x => ({ type: 'net', id: x.id })), idx: 0 }) }));
     GROUPS.forEach(g => tiles.push(tile({ icon: h('span', { class: 'tile-letters hand' }, g.label), label: 'Viết ' + g.label, onclick: () => App.go('write', { items: g.letters.map(ch => ({ type: 'letter', ch })), idx: 0 }) })));
@@ -99,15 +100,18 @@ Screens.stage = ({ n }) => {
     tiles.push(tile({ icon: h('span', { class: 'tile-tones' }, toneSvg('huyen', 34), toneSvg('sac', 34), toneSvg('hoi', 34)), label: 'Học dấu', onclick: () => App.go('toneLearn') }));
     tiles.push(tile({ icon: h('span', { class: 'tile-letters' }, 'mà'), label: 'Kéo dấu lên chữ', onclick: () => App.go('toneDrag') }));
     tiles.push(tile({ icon: '🎧', label: 'Nghe chọn dấu', onclick: () => startQuiz('tonePick') }));
+    if (gameOn('basket')) tiles.push(tile({ icon: '🧺', label: 'Giỏ dấu thanh', onclick: () => openGame('basket') }));
   } else if (n === 4) {
     tiles.push(tile({ icon: h('span', { class: 'tile-letters' }, 'b + a'), label: 'Ghép vần', onclick: () => App.go('van') }));
     tiles.push(tile({ icon: '🎧', label: 'Nghe chọn tiếng', onclick: () => startQuiz('vanPick') }));
+    if (gameOn('count')) tiles.push(tile({ icon: '👏', label: 'Vỗ tay đếm tiếng', onclick: () => openGame('count') }));
   } else if (n === 5) {
     tiles.push(tile({ icon: '📖', label: 'Đọc từ', onclick: () => startQuiz('read') }));
     if (gameOn('match')) tiles.push(tile({ icon: '🔗', label: 'Nối chữ với hình', onclick: () => App.go('match') }));
     if (gameOn('first')) tiles.push(tile({ icon: '🔍', label: 'Tìm chữ đầu', onclick: () => startQuiz('first') }));
     if (gameOn('fill')) tiles.push(tile({ icon: '🧩', label: 'Điền chữ còn thiếu', onclick: () => startQuiz('fill') }));
     if (gameOn('spell')) tiles.push(tile({ icon: h('span', { class: 'tile-letters' }, 'c·a·m'), label: 'Xếp chữ thành từ', onclick: () => openGame('spell') }));
+    if (gameOn('hide')) tiles.push(tile({ icon: '🕵️', label: 'Chữ trốn trong từ', onclick: () => openGame('hide') }));
   } else if (n === 6) {
     tiles.push(tile({ icon: '💪', label: 'Ôn chữ hay quên', onclick: () => startQuiz('review') }));
     if (gameOn('bubble')) tiles.push(tile({ icon: '🎈', label: 'Bắt bóng chữ', onclick: () => App.go('bubble') }));

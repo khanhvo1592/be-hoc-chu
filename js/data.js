@@ -172,6 +172,10 @@ const PROMPT_TEXT = {
   hoa_thuong: 'Bé nối chữ hoa với chữ thường giống nhau nhé.',
   chu_khac: 'Bé tìm chữ khác các bạn nhé.',
   xep_chu: 'Bé chạm vào chữ để xếp thành từ nhé.',
+  tau_chu: 'Toa tàu nào còn thiếu chữ? Bé chọn nhé.',
+  dem_tieng: 'Bé nghe rồi đếm xem có mấy tiếng nhé.',
+  gio_dau: 'Bé bỏ chữ vào giỏ có dấu giống nhau nhé.',
+  chu_tron: 'Bé tìm chữ này trốn trong từ nhé.',
 };
 const PROMPTS = Object.fromEntries(Object.entries(PROMPT_TEXT).map(([k, t]) => [k, { file: V + '07_huong_dan/' + k + '.mp3', text: t, missingSlot: true }]));
 
@@ -200,7 +204,19 @@ const GAMES = [
   { id: 'case', title: 'Nối chữ hoa – chữ thường', icon: '🔠' },
   { id: 'odd', title: 'Tìm chữ khác', icon: '👀' },
   { id: 'spell', title: 'Xếp chữ thành từ', icon: '🔤' },
+  { id: 'train', title: 'Đoàn tàu chữ cái', icon: '🚂' },
+  { id: 'count', title: 'Vỗ tay đếm tiếng', icon: '👏' },
+  { id: 'basket', title: 'Giỏ dấu thanh', icon: '🧺' },
+  { id: 'hide', title: 'Chữ trốn trong từ', icon: '🕵️' },
 ];
+
+// Từ 1 và 2 tiếng (ghép từ các tiếng đã thu) – trò "Vỗ tay đếm tiếng", "Chữ trốn trong từ"
+const COUNT_WORDS = [
+  ['cá', '🐟'], ['gà', '🐔'], ['ong', '🐝'], ['dê', '🐐'], ['rùa', '🐢'], ['ếch', '🐸'], ['gấu', '🐻'], ['táo', '🍎'],
+  ['cam', '🍊'], ['xe', '🚲'], ['hoa', '🌸'], ['sao', '⭐'], ['mèo', '🐱'], ['bóng', '⚽'],
+  ['con cá', '🐟'], ['con gà', '🐔'], ['con ong', '🐝'], ['con dê', '🐐'], ['con rùa', '🐢'], ['con ếch', '🐸'], ['con gấu', '🐻'],
+  ['quả táo', '🍎'], ['quả cam', '🍊'], ['con mèo', '🐱'], ['ô tô', '🚗'], ['quả bóng', '⚽'], ['cái ly', '🥛'],
+].map(([word, emoji]) => ({ word, emoji, sylls: word.split(' ') }));
 
 // Cặp chữ dễ nhầm về mặt chữ – dùng cho trò "Tìm chữ khác"
 const VISUAL_PAIRS = [['b', 'd'], ['p', 'q'], ['d', 'đ'], ['a', 'ă'], ['ă', 'â'], ['a', 'o'], ['o', 'ô'], ['ô', 'ơ'], ['e', 'ê'], ['c', 'e'],
