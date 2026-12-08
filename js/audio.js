@@ -40,7 +40,7 @@ const AudioEngine = (() => {
   }
   function stop() {
     token++;
-    if (current) { try { current.onended = null; current.stop(); } catch (e) {} current = null; }
+    if (current) { if (current._log && !current._log.e) current._log.e = Date.now(); try { current.onended = null; current.stop(); } catch (e) {} current = null; }
     if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) {} }
     if (stop._resolve) { stop._resolve(); stop._resolve = null; }
   }
@@ -75,7 +75,10 @@ const AudioEngine = (() => {
       return new Promise(res => {
         const src = ctx.createBufferSource();
         src.buffer = buf; src.connect(voiceGain);
-        src.onended = () => { if (current === src) current = null; res(); };
+        // nhật ký phát âm (chỉ bật khi quay video giới thiệu: window.__audioLog = [])
+        const log = window.__audioLog ? { f: file, t: Date.now() } : null;
+        if (log) { window.__audioLog.push(log); src._log = log; }
+        src.onended = () => { if (log && !log.e) log.e = Date.now(); if (current === src) current = null; res(); };
         stop._resolve = res;
         current = src; src.start();
       });

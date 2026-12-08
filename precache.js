@@ -1,5 +1,5 @@
 // Tự sinh bởi tools/build.py – đừng sửa tay.
-self.PRECACHE_HASH = "9ba51e246a";
+self.PRECACHE_HASH = "aaaecf27f8";
 self.PRECACHE = [
 "./",
 "index.html",
