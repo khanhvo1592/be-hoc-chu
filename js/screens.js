@@ -77,7 +77,7 @@ function tile({ icon: ic, label, onclick, cls = '' }) {
 function gameOn(id) { return Store.profile().cfg.games[id] !== false; }
 function openGame(id) {
   if (id === 'case') return App.go('match', { mode: 'case' });
-  if (['match', 'bubble', 'memory', 'odd', 'spell', 'train', 'count', 'basket', 'hide'].includes(id)) return App.go(id);
+  if (['match', 'bubble', 'memory', 'odd', 'spell', 'train', 'count', 'basket', 'hide', 'shoot'].includes(id)) return App.go(id);
   startQuiz(id);
 }
 
@@ -91,6 +91,7 @@ Screens.stage = ({ n }) => {
     if (gameOn('listen')) tiles.push(tile({ icon: '🎧', label: 'Nghe chọn chữ', onclick: () => startQuiz('listen') }));
     if (gameOn('case')) tiles.push(tile({ icon: h('span', { class: 'tile-letters' }, 'A – a'), label: 'Nối chữ hoa – chữ thường', onclick: () => openGame('case') }));
     if (gameOn('memory')) tiles.push(tile({ icon: '🃏', label: 'Lật thẻ tìm đôi', onclick: () => openGame('memory') }));
+    if (gameOn('shoot')) tiles.push(tile({ icon: '🎯', label: 'Bắn bóng chữ', onclick: () => openGame('shoot') }));
     if (gameOn('train')) tiles.push(tile({ icon: '🚂', label: 'Đoàn tàu chữ cái', onclick: () => openGame('train') }));
   } else if (n === 2) {
     tiles.push(tile({ icon: h('span', { class: 'tile-letters' }, '| — ( )'), label: 'Nét cơ bản', onclick: () => App.go('write', { items: STROKES.nets.map(x => ({ type: 'net', id: x.id })), idx: 0 }) }));

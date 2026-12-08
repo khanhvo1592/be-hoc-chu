@@ -415,6 +415,21 @@ button:focus-visible, .drag-tile:focus-visible { outline: 4px solid var(--accent
 .hide-ch.bad { opacity: .45; }
 .hide-ch.hint { animation: hint 1s ease-in-out 3; border-color: var(--accent); border-style: dashed; }
 
+/* ----- Bắn bóng chữ ----- */
+.shoot-game { gap: 6px; }
+.shoot-field { position: relative; width: 100%; max-width: 520px; border-radius: 26px; background: linear-gradient(var(--surface-2), var(--surface)); box-shadow: var(--shadow); }
+.shoot-bubble { position: absolute; border-radius: 50%; border: 3px solid rgba(255,255,255,.7); color: #fff; font-weight: 800; padding: 0;
+  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.65), transparent 38%), var(--c); box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.shoot-bubble.popped { animation: pop .3s forwards !important; pointer-events: none; }
+.shoot-bubble.hint { animation: hint 1s ease-in-out 3; outline: 4px dashed var(--accent); outline-offset: 2px; }
+.shoot-base { position: relative; width: 100%; max-width: 520px; flex: 1; min-height: 200px; display: flex; align-items: flex-end; justify-content: center; }
+.shoot-barrel { position: absolute; bottom: 92px; left: calc(50% - 14px); width: 28px; height: 110px; border-radius: 14px 14px 8px 8px; background: var(--muted); opacity: .35; transform-origin: 50% 100%; transition: transform .2s; }
+.shoot-ball { position: absolute; bottom: 86px; left: calc(50% - 40px); width: 80px; height: 80px; border-radius: 50%; border: 4px solid #fff; z-index: 3;
+  background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.7), transparent 40%), var(--primary); color: #fff; font-size: 44px; font-weight: 800; box-shadow: var(--shadow); padding: 0; }
+.shoot-ball .ic { width: 44px; height: 44px; }
+.shoot-chick { position: absolute; bottom: 0; left: calc(50% - 35px); }
+.shoot-left { position: absolute; right: 8px; bottom: 10px; min-width: 52px; height: 52px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: var(--muted); }
+
 /* ----- Chuyển động ----- */
 .card-pop { animation: popIn .25s ease-out both; }
 .pulse { animation: pulse .35s ease-out; }

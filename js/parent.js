@@ -1,7 +1,7 @@
 'use strict';
 /* ===== Khu vực ba mẹ ===== */
 const PARENT_TABS = [
-  ['progress', 'Tiến độ'], ['lessons', 'Bài học & thời gian'], ['together', 'Chơi cùng bé'], ['profiles', 'Hồ sơ bé'],
+  ['progress', 'Tiến độ'], ['lessons', 'Bài học & nghỉ mắt'], ['together', 'Chơi cùng bé'], ['profiles', 'Hồ sơ bé'],
   ['backup', 'Sao lưu'], ['settings', 'Giao diện & âm thanh'], ['feedback', 'Góp ý'], ['about', 'Giới thiệu'],
 ];
 const fmtMin = s => { const m = Math.round(s / 60); return m < 60 ? m + ' phút' : Math.floor(m / 60) + ' giờ ' + (m % 60) + ' phút'; };
@@ -43,7 +43,7 @@ PTabs.progress = () => {
     h('div', { class: 'p-cards' },
       h('div', { class: 'p-stat' }, h('b', null, states.known.length + '/29'), h('span', null, 'chữ đã thuộc (mục tiêu 25)')),
       h('div', { class: 'p-stat' }, h('b', null, studied + '/7'), h('span', null, 'ngày học trong tuần qua')),
-      h('div', { class: 'p-stat' }, h('b', null, fmtMin(Store.usedToday())), h('span', null, 'hôm nay / ' + p.cfg.dailyMin + ' phút')),
+      h('div', { class: 'p-stat' }, h('b', null, fmtMin(Store.usedToday())), h('span', null, 'đã học hôm nay')),
       h('div', { class: 'p-stat' }, h('b', null, fmtMin(total)), h('span', null, 'tổng thời gian')),
       h('div', { class: 'p-stat' }, h('b', null, writeDone + '/29'), h('span', null, 'chữ viết đạt từ 2 sao')),
       h('div', { class: 'p-stat' }, h('b', null, p.stars + ' ⭐'), h('span', null, p.stickers.length + ' bạn thú')),
@@ -83,11 +83,9 @@ PTabs.lessons = () => {
       GROUPS.map(g => h('option', { value: g.id, selected: p.cfg.focus === g.id }, g.label)))),
     h('h3', null, 'Bật/tắt trò chơi'),
     GAMES.map(g => toggle(g.icon + ' ' + g.title, p.cfg.games[g.id] !== false, v => { p.cfg.games[g.id] = v; upd(); })),
-    h('h3', null, 'Giới hạn thời gian'),
-    field('Số phút mỗi ngày', h('input', { type: 'number', min: 5, max: 120, value: p.cfg.dailyMin, onchange: e => { p.cfg.dailyMin = Math.min(120, Math.max(5, +e.target.value || 20)); e.target.value = p.cfg.dailyMin; upd(); } }), 'Hết giờ app hiện màn hình nghỉ. Mặc định 20 phút.'),
-    field('Nhắc nghỉ mắt sau (phút)', h('input', { type: 'number', min: 5, max: 60, value: p.cfg.eyeMin, onchange: e => { p.cfg.eyeMin = Math.min(60, Math.max(5, +e.target.value || 15)); e.target.value = p.cfg.eyeMin; upd(); } })),
-    h('p', null, 'Hôm nay bé đã học ', h('b', null, fmtMin(Store.usedToday())), ' / ', h('b', null, Math.round(Store.limitToday() / 60) + ' phút'), '.'),
-    h('button', { class: 'p-btn', onclick: () => { Store.addBonus(10); App.go('parent', { tab: 'lessons' }, { replace: true }); } }, 'Cho bé thêm 10 phút hôm nay'),
+    h('h3', null, 'Nghỉ mắt'),
+    field('Cứ học bao nhiêu phút thì nhắc bé nghỉ mắt 20 giây', h('input', { type: 'number', min: 5, max: 60, value: p.cfg.eyeMin, onchange: e => { p.cfg.eyeMin = Math.min(60, Math.max(5, +e.target.value || 15)); e.target.value = p.cfg.eyeMin; upd(); } })),
+    h('p', { class: 'muted' }, 'Mặc định 15 phút. App không khoá giờ chơi; hôm nay bé đã học ', h('b', null, fmtMin(Store.usedToday())), '.'),
     h('h3', null, 'Làm lại từ đầu'),
     h('button', { class: 'p-btn danger', onclick: () => {
       if (!confirm('Xoá toàn bộ tiến độ của ' + p.name + '? Không thể hoàn tác (trừ khi ba mẹ đã sao lưu).')) return;

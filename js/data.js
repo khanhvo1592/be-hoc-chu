@@ -176,6 +176,7 @@ const PROMPT_TEXT = {
   dem_tieng: 'Bé nghe rồi đếm xem có mấy tiếng nhé.',
   gio_dau: 'Bé bỏ chữ vào giỏ có dấu giống nhau nhé.',
   chu_tron: 'Bé tìm chữ này trốn trong từ nhé.',
+  ban_bong: 'Bé chạm vào quả bóng cùng chữ để bắn nhé.',
 };
 const PROMPTS = Object.fromEntries(Object.entries(PROMPT_TEXT).map(([k, t]) => [k, { file: V + '07_huong_dan/' + k + '.mp3', text: t, missingSlot: true }]));
 
@@ -208,6 +209,7 @@ const GAMES = [
   { id: 'count', title: 'Vỗ tay đếm tiếng', icon: '👏' },
   { id: 'basket', title: 'Giỏ dấu thanh', icon: '🧺' },
   { id: 'hide', title: 'Chữ trốn trong từ', icon: '🕵️' },
+  { id: 'shoot', title: 'Bắn bóng chữ', icon: '🎯' },
 ];
 
 // Từ 1 và 2 tiếng (ghép từ các tiếng đã thu) – trò "Vỗ tay đếm tiếng", "Chữ trốn trong từ"

@@ -25,7 +25,6 @@ function render() {
   const s = App.screen;
   if (s.name !== 'parent') App.parentMode = false;
   if (App.updateReady && (s.name === 'map' || s.name === 'splash')) { location.reload(); return; }
-  if (s.name !== 'splash' && s.name !== 'parent' && checkTimeLock()) return;
   root.innerHTML = '';
   root.append(Screens[s.name](s.params || {}));
   window.scrollTo(0, 0);
@@ -47,8 +46,9 @@ function tick() {
   if (!kidActive()) return;
   Store.addTime(dt);
   const p = Store.profile(), used = Store.usedToday();
-  if (used >= Store.limitToday()) { checkTimeLock(); return; }
   const eyeAt = p.cfg.eyeMin * 60;
+  // mở lại app giữa chừng thì không nhắc ngay, đợi đủ thêm một quãng
+  if (eyeShownAt < 0) eyeShownAt = Math.floor(used / eyeAt);
   if (used >= eyeAt && Math.floor(used / eyeAt) !== eyeShownAt) { eyeShownAt = Math.floor(used / eyeAt); eyeRest(); }
 }
 function eyeRest() {
@@ -59,19 +59,6 @@ function eyeRest() {
   setTimeout(() => say('nghi_mat'), 200);
   setTimeout(() => { cont.classList.remove('hidden'); bar.classList.add('done'); }, 20000);
 }
-function checkTimeLock() {
-  if (!App.started || App.parentMode) return false;
-  if (Store.usedToday() < Store.limitToday()) return false;
-  AudioEngine.stop();
-  const root = $('#app'); root.innerHTML = '';
-  root.append(h('main', { class: 'screen timeup' },
-    h('div', { class: 'rest card-pop' }, chick(170, 'sleep'), h('div', { class: 'rest-eyes', 'aria-hidden': 'true' }, '🌙 💤')),
-    h('button', { class: 'corner-gear bottom', 'aria-label': 'Khu vực ba mẹ', onclick: () => parentGate(() => App.go('parent', { tab: 'lessons' })) }, icon('gear')),
-  ));
-  setTimeout(() => say('het_gio'), 200);
-  return true;
-}
-
 /* ----- Phản hồi chạm tức thì ----- */
 document.addEventListener('pointerdown', e => {
   const b = e.target.closest('button, .drag-tile');
